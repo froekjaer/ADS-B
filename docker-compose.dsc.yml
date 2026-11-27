@@ -1,0 +1,32 @@
+name: dsc-receiver
+
+services:
+  dsc:
+    image: gophertrunk:pi5-dsc-web
+    command: ["run", "-config", "/var/lib/gophertrunk/data/config.yaml"]
+    container_name: dsc-gophertrunk
+    restart: unless-stopped
+    environment:
+      GOPHERTRUNK_ACCEPT_TERMS: "1"
+
+    ports:
+      - "8101:8080"
+
+    volumes:
+      - ./dsc/config.yaml:/var/lib/gophertrunk/data/config.yaml:ro
+      - ./dsc/data:/var/lib/gophertrunk/data
+      - /dev/bus/usb:/dev/bus/usb
+
+    device_cgroup_rules:
+      - "c 189:* rwm"
+
+    group_add:
+      - "46"
+
+    cap_drop:
+      - ALL
+    cap_add:
+      - DAC_OVERRIDE
+
+    healthcheck:
+      disable: true

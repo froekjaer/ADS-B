@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Dashboard · Raspberry Pi 5</title>
+<style>
+  :root {
+    color-scheme: dark;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1220;
+    color: #e5edf8;
+    padding: 32px 18px;
+  }
+  main { max-width: 1050px; margin: auto; }
+  h1 { margin-bottom: 6px; font-size: 2rem; }
+  .subtitle { color: #94a3b8; margin-bottom: 32px; }
+  h2 { font-size: 1rem; margin: 28px 0 12px; color: #a8b8d0; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  a.card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    border-radius: 15px;
+    border: 1px solid #29374d;
+    background: #162237;
+    color: inherit;
+    text-decoration: none;
+    transition: background .2s, transform .2s;
+  }
+  a.card:hover {
+    background: #213653;
+    transform: translateY(-2px);
+  }
+  .emoji { font-size: 2rem; }
+  .name { font-weight: 700; font-size: 1.12rem; }
+  .desc { color: #aab9ce; font-size: .9rem; }
+  .port { color: #67e8f9; font-family: monospace; font-size: .85rem; }
+  footer { color: #75849c; margin-top: 35px; font-size: .8rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>📡 Radio Dashboard</h1>
+  <p class="subtitle">Raspberry Pi 5 · ADS-B · AIS · DSC · SDR</p>
+
+  <h2>Modtagere og feeds</h2>
+  <div class="grid">
+    <a class="card" data-port="8080" href="#">
+      <span class="emoji">✈️</span>
+      <span class="name">ADS-B / tar1090</span>
+      <span class="desc">Live flytrafik og kort</span>
+      <span class="port">Port 8080</span>
+    </a>
+    <a class="card" data-port="8754" href="#">
+      <span class="emoji">🌍</span>
+      <span class="name">Flightradar24</span>
+      <span class="desc">FR24-feeder og statistik</span>
+      <span class="port">Port 8754</span>
+    </a>
+    <a class="card" data-port="8100" href="#">
+      <span class="emoji">🚢</span>
+      <span class="name">AIS-Catcher</span>
+      <span class="desc">Skibstrafik og AIS-modtagelse</span>
+      <span class="port">Port 8100</span>
+    </a>
+    <a class="card" data-port="8101" href="#">
+      <span class="emoji">📻</span>
+      <span class="name">GopherTrunk</span>
+      <span class="desc">Samlet radiointerface</span>
+      <span class="port">Port 8101</span>
+    </a>
+  </div>
+
+  <h2>GopherTrunk · Direkte adgang</h2>
+  <div class="grid">
+    <a class="card" data-port="8101" data-route="/#/adsb" href="#">
+      <span class="emoji">🛫</span>
+      <span class="name">ADS-B</span>
+      <span class="desc">Flydata fra Ultrafeeder</span>
+    </a>
+    <a class="card" data-port="8101" data-route="/#/dsc" href="#">
+      <span class="emoji">⚓</span>
+      <span class="name">DSC</span>
+      <span class="desc">Maritim DSC · 156,525 MHz</span>
+    </a>
+    <a class="card" data-port="8101" data-route="/#/ais" href="#">
+      <span class="emoji">🛥️</span>
+      <span class="name">AIS-panel</span>
+      <span class="desc">Integration endnu ikke etableret</span>
+    </a>
+    <a class="card" data-port="8101" data-route="/#/acars" href="#">
+      <span class="emoji">🛩️</span>
+      <span class="name">ACARS</span>
+      <span class="desc">Fremtidig modtager</span>
+    </a>
+    <a class="card" data-port="8101" data-route="/#/aprs" href="#">
+      <span class="emoji">📍</span>
+      <span class="name">APRS</span>
+      <span class="desc">Planlagt integration med DigiPi / Direwolf</span>
+    </a>
+  </div>
+
+  <footer>
+    Radio Dashboard · Lokalt netværk · Links er ikke live-statusmålinger
+  </footer>
+</main>
+<script>
+  const host = window.location.hostname;
+  document.querySelectorAll("a[data-port]").forEach(link => {
+    const port = link.dataset.port;
+    const route = link.dataset.route || "/";
+    link.href = `http://${host}:${port}${route}`;
+  });
+</script>
+</body>
+</html>

@@ -33,4 +33,7 @@ services:
       - "-u"
       - "ais.vesselfinder.com"
       - "6734"
+      - "-u"
+      - "data.aishub.net"
+      - "2269"
       - "-q"

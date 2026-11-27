@@ -2,3 +2,22 @@
 ais/config.json
 *.log
 __pycache__/
+
+# Local backups
+*.bak
+*.backup
+*.before-*
+
+# Runtime data
+/dsc/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Secrets
+.env.*
+!.env.example
+*.pem
+*.key
