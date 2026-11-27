@@ -1,0 +1,31 @@
+log:
+  level: info
+  format: text
+
+api:
+  http_addr: "0.0.0.0:8080"
+  grpc_addr: "127.0.0.1:50051"
+
+storage:
+  path: "/var/lib/gophertrunk/data/calls.db"
+  cc_cache_file: "/var/lib/gophertrunk/data/cc-cache.json"
+
+sdr:
+  sample_rate: 1024000
+  devices:
+    - serial: "25327425"
+      role: dedicated
+      ppm: 0
+      gain: "auto"
+      bias_tee: false
+
+dsc:
+  channels:
+    - serial: "25327425"
+      frequency_hz: 156525000
+      drop_bad_fcs: false
+
+adsb:
+  beast_upstreams:
+    - addr: "192.168.86.132:30005"
+      name: "ultrafeeder"

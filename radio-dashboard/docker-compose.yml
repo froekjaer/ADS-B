@@ -1,0 +1,11 @@
+services:
+  radio-dashboard:
+    image: nginx:stable-alpine
+    container_name: radio-dashboard
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+    security_opt:
+      - no-new-privileges:true
